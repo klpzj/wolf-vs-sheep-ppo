@@ -2,6 +2,8 @@
 
 [![Tests](https://github.com/klpzj/wolf-vs-sheep-ppo/actions/workflows/tests.yml/badge.svg)](https://github.com/klpzj/wolf-vs-sheep-ppo/actions/workflows/tests.yml)
 
+**English** | [简体中文](README_zh-CN.md)
+
 A standalone Transformer + PPO rewrite of the wolf-vs-sheep project.
 
 The original `wolf_vs_sheep` directory is not modified. This project has its own
@@ -30,8 +32,23 @@ python -m pip install -e '.[web]'  # Browser game server
 python -m pip install -e '.[dev]'  # Test dependencies
 ```
 
-Release checkpoints are published as assets rather than committed to Git. See
-the [releases page](https://github.com/klpzj/wolf-vs-sheep-ppo/releases).
+## Pretrained Checkpoints
+
+The MIT-licensed v0.1.0 PPO checkpoints are published as GitHub release assets:
+
+| Role | File | SHA-256 |
+| --- | --- | --- |
+| Wolf | [wolf_ppo_update_000129.pt](https://github.com/klpzj/wolf-vs-sheep-ppo/releases/download/v0.1.0/wolf_ppo_update_000129.pt) | `4b1d158c8b5554ea471a9088d39a41b97e0f4faa04258fb2d422ee885ce03ac4` |
+| Sheep | [sheep_ppo_update_000129.pt](https://github.com/klpzj/wolf-vs-sheep-ppo/releases/download/v0.1.0/sheep_ppo_update_000129.pt) | `42311188c5126d6ad7f5fbf9ec17b8354f3a6c29131907520cee1944aabe9f53` |
+
+Verify downloads before loading them:
+
+```bash
+sha256sum wolf_ppo_update_000129.pt sheep_ppo_update_000129.pt
+```
+
+Code and published checkpoints use the [MIT License](LICENSE). See
+[MODEL_CARD.md](MODEL_CARD.md) for architecture, intended use, and limitations.
 
 Current action/observation schema:
 
@@ -280,3 +297,7 @@ obs, info = env.reset(seed=123)
 Available IDs are `WolfVsSheepWolf-v0`, `WolfVsSheepSheep-v0`, and
 `WolfVsSheep-v0` as a wolf-role alias. Each wrapper controls one role and uses
 `rule`, `random`, or `zero` for the opponent policy.
+
+## License
+
+The code and published PPO checkpoints are licensed under the [MIT License](LICENSE).
