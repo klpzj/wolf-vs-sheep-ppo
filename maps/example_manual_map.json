@@ -1,0 +1,12 @@
+{
+  "width": 140,
+  "height": 100,
+  "max_episode_steps": 500,
+  "wolf_spawn": [20, 50],
+  "sheep_spawn": [120, 50],
+  "obstacles": [
+    {"x": 70, "y": 50, "radius": 12},
+    {"x": 45, "y": 25, "radius": 8},
+    {"x": 95, "y": 75, "radius": 8}
+  ]
+}

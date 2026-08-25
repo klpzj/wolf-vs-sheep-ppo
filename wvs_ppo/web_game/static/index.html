@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wolf vs Sheep Web Game</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-stage">
+        <canvas id="gameCanvas" width="900" height="720" aria-label="Wolf vs Sheep arena"></canvas>
+      </section>
+      <aside class="side-panel">
+        <header class="panel-header">
+          <div>
+            <h1>Wolf vs Sheep</h1>
+            <p id="connectionStatus">Connecting</p>
+          </div>
+          <div class="status-pill" id="backendPill">python</div>
+        </header>
+
+        <div class="control-row">
+          <button id="startBtn" type="button">Start</button>
+          <button id="pauseBtn" type="button">Pause</button>
+          <button id="resetBtn" type="button">Reset</button>
+        </div>
+
+        <section class="panel-section stats-grid" id="statsGrid"></section>
+
+        <section class="panel-section">
+          <h2>Match</h2>
+          <label>
+            Mode
+            <select id="mode">
+              <option value="human-wolf">Human Wolf vs AI Sheep</option>
+              <option value="human-sheep">AI Wolf vs Human Sheep</option>
+              <option value="human-vs-human">Human vs Human</option>
+              <option value="ai-vs-ai">AI vs AI</option>
+            </select>
+          </label>
+          <div class="split">
+            <label>
+              Wolf
+              <select id="wolfSource">
+                <option value="checkpoint">checkpoint</option>
+                <option value="rule">rule</option>
+                <option value="random">random</option>
+              </select>
+            </label>
+            <label>
+              Sheep
+              <select id="sheepSource">
+                <option value="checkpoint">checkpoint</option>
+                <option value="rule">rule</option>
+                <option value="random">random</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Wolf checkpoint
+            <input id="wolfCheckpoint" type="text" spellcheck="false" />
+          </label>
+          <label>
+            Sheep checkpoint
+            <input id="sheepCheckpoint" type="text" spellcheck="false" />
+          </label>
+        </section>
+
+        <section class="panel-section">
+          <h2>Runtime</h2>
+          <div class="split">
+            <label>
+              Backend
+              <select id="backend">
+                <option value="python">python</option>
+                <option value="cpp">cpp</option>
+                <option value="native">native</option>
+              </select>
+            </label>
+            <label>
+              Device
+              <select id="device">
+                <option value="auto">auto</option>
+                <option value="cpu">cpu</option>
+                <option value="cuda">cuda</option>
+              </select>
+            </label>
+          </div>
+          <div class="split three">
+            <label>
+              FPS
+              <input id="fps" type="number" min="5" max="240" step="5" />
+            </label>
+            <label>
+              Reset delay
+              <input id="resetDelay" type="number" min="0" max="600" step="1" />
+            </label>
+            <label>
+              Seed
+              <input id="seed" type="number" step="1" />
+            </label>
+          </div>
+          <label>
+            Map JSON
+            <input id="mapJson" type="text" spellcheck="false" />
+          </label>
+          <div class="toggle-row">
+            <label><input id="showRays" type="checkbox" /> Rays</label>
+            <label><input id="showTrails" type="checkbox" /> Trails</label>
+          </div>
+        </section>
+
+        <details class="panel-section" open>
+          <summary>Environment</summary>
+          <div class="split three">
+            <label>Width<input id="envWidth" type="number" min="1" /></label>
+            <label>Height<input id="envHeight" type="number" min="1" /></label>
+            <label>Max steps<input id="maxEpisodeSteps" type="number" min="1" /></label>
+          </div>
+          <div class="split three">
+            <label>Obstacles<input id="obstacleCount" type="number" min="0" /></label>
+            <label>Min radius<input id="obstacleRadiusMin" type="number" step="0.1" /></label>
+            <label>Max radius<input id="obstacleRadiusMax" type="number" step="0.1" /></label>
+          </div>
+          <div class="split three">
+            <label>Wolf speed<input id="wolfMaxSpeed" type="number" step="0.1" /></label>
+            <label>Sheep speed<input id="sheepMaxSpeed" type="number" step="0.1" /></label>
+            <label>Spawn dist<input id="minSpawnDistance" type="number" step="0.1" /></label>
+          </div>
+          <div class="split three">
+            <label>Bounce<input id="collisionBounce" type="number" min="0" max="1" step="0.05" /></label>
+          </div>
+        </details>
+
+        <details class="panel-section">
+          <summary>Observation / Reward</summary>
+          <div class="split three">
+            <label>Rays<input id="rayCount" type="number" min="1" /></label>
+            <label>FOV sectors<input id="fovSectorCount" type="number" min="1" /></label>
+            <label>Sensor range<input id="sensorRange" type="number" step="0.1" /></label>
+          </div>
+          <div class="split three">
+            <label>Catch reward<input id="catchReward" type="number" step="0.1" /></label>
+            <label>Escape reward<input id="escapeReward" type="number" step="0.1" /></label>
+            <label>Timeout penalty<input id="wolfTimeoutPenalty" type="number" step="0.1" /></label>
+          </div>
+        </details>
+
+        <div class="help-text">
+          <span>Wolf: arrow keys</span>
+          <span>Sheep: W A S D</span>
+          <span>Space pause, R reset</span>
+        </div>
+      </aside>
+    </main>
+    <script src="/static/local_env.js"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

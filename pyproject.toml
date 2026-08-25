@@ -1,0 +1,35 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "wolf-vs-sheep-ppo"
+version = "0.1.0"
+description = "Standalone Transformer PPO wolf-vs-sheep self-play project"
+readme = "README.md"
+requires-python = ">=3.9"
+keywords = ["reinforcement-learning", "ppo", "self-play", "multi-agent"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+]
+dependencies = ["numpy", "pygame", "torch"]
+
+[project.optional-dependencies]
+gui = ["PySide6", "pyqtgraph"]
+gym = ["gymnasium"]
+native = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+web = ["fastapi", "uvicorn[standard]"]
+dev = ["pytest", "gymnasium"]
+
+[project.urls]
+Repository = "https://github.com/klpzj/wolf-vs-sheep-ppo"
+Issues = "https://github.com/klpzj/wolf-vs-sheep-ppo/issues"
+Changelog = "https://github.com/klpzj/wolf-vs-sheep-ppo/blob/main/CHANGELOG.md"
+
+[tool.scikit-build]
+cmake.version = ">=3.20"
+build-dir = "build/{wheel_tag}"
+wheel.packages = ["wvs_ppo"]
+
+[tool.scikit-build.cmake.define]
+WVS_BUILD_NATIVE = "ON"

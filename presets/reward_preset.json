@@ -1,0 +1,23 @@
+{
+  "catch_reward": "70",
+  "escape_reward": "70",
+  "sheep_alive_reward": "0.07",
+  "sheep_clearance_coef": "2.0",
+  "sheep_crash_penalty": "-1",
+  "sheep_die_penalty": "-30",
+  "sheep_distance_coef": "24",
+  "sheep_near_danger_coef": "12",
+  "sheep_near_danger_power": "2.0",
+  "sheep_near_danger_range": "120",
+  "sheep_wall_stick_penalty": "-0.02",
+  "wall_stick_penalty_power": "2.0",
+  "wall_stick_penalty_range": "12.0",
+  "wolf_alive_penalty": "-0.07",
+  "wolf_crash_penalty": "-1",
+  "wolf_distance_coef": "24.0",
+  "wolf_near_distance_coef": "12.0",
+  "wolf_near_distance_power": "2.0",
+  "wolf_near_distance_range": "100.0",
+  "wolf_timeout_penalty": "-30",
+  "wolf_wall_stick_penalty": "-0.005"
+}
