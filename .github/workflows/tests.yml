@@ -31,5 +31,14 @@ jobs:
       - name: Build wheel
         run: python -m build --wheel --no-isolation
 
+      - name: Check wheel portability
+        run: |
+          wheel_dir="$(mktemp -d)"
+          wheel="$(find dist -name '*.whl' -print -quit)"
+          python -m zipfile -e "$wheel" "$wheel_dir"
+          extension="$(find "$wheel_dir" -name '*.so' -print -quit)"
+          test -n "$extension"
+          ! readelf -d "$extension" | grep -E '\((RPATH|RUNPATH)\).*\[/'
+
       - name: Check native backend
         run: python -c "from wvs_ppo.native import require_native_backend; print(require_native_backend().backend_info())"

@@ -14,6 +14,11 @@ All notable changes to this project are documented in this file.
 - Gymnasium wrappers for single-agent integrations.
 - Benchmark tooling, example maps, reward presets, and GitHub Actions tests.
 
+### Fixed
+
+- Removed build-environment RPATH entries from native wheels so artifacts do
+  not depend on the build machine's Conda installation path.
+
 ### Release Assets
 
 - `wolf_ppo_update_000129.pt`: wolf policy checkpoint at update 129.
